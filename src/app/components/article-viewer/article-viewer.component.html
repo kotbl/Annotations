@@ -1,0 +1,60 @@
+<div class="viewer" *ngIf="article">
+  <div class="viewer-header">
+    <button class="btn btn-link" (click)="goBack()">&larr; К списку</button>
+    <button class="btn btn-secondary btn-sm" (click)="editArticle()">Редактировать</button>
+  </div>
+
+  <h1 class="viewer-title">{{ article.title }}</h1>
+
+  <div class="content-wrapper">
+    <div
+      #contentEl
+      class="article-content"
+      (mouseup)="onMouseUp()"
+    ></div>
+
+    <!-- Annotation Creation / Edit Toolbar -->
+    <div
+      class="annotation-toolbar"
+      *ngIf="showToolbar"
+      [style.left.px]="toolbarX"
+      [style.top.px]="toolbarY"
+    >
+      <div class="toolbar-colors">
+        <button
+          *ngFor="let color of colors"
+          class="color-btn"
+          [class.selected]="selectedColor === color"
+          [style.background-color]="color"
+          (click)="selectColor(color)"
+        ></button>
+      </div>
+      <textarea
+        class="toolbar-note"
+        [(ngModel)]="annotationNote"
+        placeholder="Текст аннотации (необязательно)..."
+        rows="2"
+      ></textarea>
+      <div class="toolbar-actions">
+        <ng-container *ngIf="!editingAnnotation">
+          <button class="btn btn-primary btn-sm" (click)="addAnnotation()">Добавить</button>
+        </ng-container>
+        <ng-container *ngIf="editingAnnotation">
+          <button class="btn btn-primary btn-sm" (click)="saveEditAnnotation()">Сохранить</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteAnnotation()">Удалить</button>
+        </ng-container>
+        <button class="btn btn-secondary btn-sm" (click)="closeToolbar()">Отмена</button>
+      </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div
+      class="annotation-tooltip"
+      *ngIf="showTooltip && tooltipAnnotation && tooltipAnnotation.note"
+      [style.left.px]="tooltipX"
+      [style.top.px]="tooltipY"
+    >
+      {{ tooltipAnnotation.note }}
+    </div>
+  </div>
+</div>

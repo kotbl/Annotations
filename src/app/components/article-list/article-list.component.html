@@ -1,0 +1,28 @@
+<div class="article-list">
+  <div class="header">
+    <h1>Статьи</h1>
+    <button class="btn btn-primary" (click)="createArticle()">+ Новая статья</button>
+  </div>
+
+  <div class="empty-state" *ngIf="articles.length === 0">
+    <p>Статей пока нет. Создайте первую!</p>
+  </div>
+
+  <div class="cards">
+    <div
+      class="card"
+      *ngFor="let article of articles"
+      (click)="openArticle(article.id)"
+    >
+      <div class="card-body">
+        <h3 class="card-title">{{ article.title }}</h3>
+        <p class="card-preview">{{ article.content | slice:0:150 }}{{ article.content.length > 150 ? '...' : '' }}</p>
+        <span class="card-date">{{ formatDate(article.updatedAt) }}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-sm btn-secondary" (click)="editArticle($event, article.id)">Редактировать</button>
+        <button class="btn btn-sm btn-danger" (click)="deleteArticle($event, article.id)">Удалить</button>
+      </div>
+    </div>
+  </div>
+</div>
